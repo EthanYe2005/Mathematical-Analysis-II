@@ -1,0 +1,584 @@
+\documentclass{ctexart}
+\usepackage{xeCJK}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{graphicx} 
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{diagbox}
+\usepackage{xcolor}  % 用于代码高亮颜色
+\usepackage{tcolorbox} 
+
+\lstset{
+    backgroundcolor=\color{gray!10},  % 背景颜色
+    basicstyle=\ttfamily\small,      % 基本字体样式
+    breaklines=true,                 % 自动换行
+    frame=single,                    % 边框样式
+    numbers=left,                    % 显示行号
+    numberstyle=\tiny\color{gray},   % 行号样式
+    keywordstyle=\color{red},       % 关键字颜色
+    commentstyle=\color{green!40!black},  % 注释颜色
+    stringstyle=\color{orange},      % 字符串颜色
+    showstringspaces=false           % 不显示字符串中的空格
+}
+\geometry{
+    left=2cm,
+    right=2cm,
+    top=2cm,
+    bottom=1.6cm}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+\newtcolorbox{mybox}[2][]{colback=#1!5!white, colframe=#1!75!black, fonttitle=\bfseries, title=#2}
+\begin{document}
+\title{Mathematical Analysis II -- Final-term Review}
+\date{}
+\author{}
+\maketitle
+\section*{前言}
+\textbf{本部分内容为数学分析II的期末复习，范围是期中后内容：数列项级数、函数项级数、Fourier级数，主要包括了一些重要的定义、定理、例题等。参考教材主要为北大黄皮和中科大史纪怀，辅导书为谢惠民。
+}
+
+\section{数列级数}
+\subsection{重要命题与性质}
+\subsubsection{敛散性判别法}
+\begin{mybox}[blue]{法则1: Cauchy准则（最基本的）}
+
+    \textbf{$\displaystyle\sum_{n=1}^{+\infty} a_n$收敛$\iff \forall\varepsilon>0$，$\exists N>0$，使得$\forall m,n>N$，有$|\displaystyle\sum_{k=m}^{n} a_k|<\varepsilon$.}
+    
+    \textbf{证明思路：}设部分和数列$S_n=\displaystyle\sum_{k=1}^{n} a_k$，对它使用数列极限的Cauchy准则即可。
+    
+    注1: 由此可证明：绝对收敛可以推出收敛
+\end{mybox}
+
+\begin{mybox}
+[blue]{法则2: 比较判别法（用于比较正项级数）}
+    \textbf{设$\displaystyle\sum a_n$和$\displaystyle\sum b_n$为正项级数，且$\displaystyle\lim_{n \to +\infty}\dfrac{a_n}{b_n}=\lambda$}
+
+    \textbf{（1）若$\lambda=0$，则$\displaystyle\sum_{n=1}^{+\infty}b_n$收敛可推出$\displaystyle\sum_{n=1}^{+\infty}a_n$收敛.}
+    
+    \textbf{（2）若$\lambda=+\infty$，则$\displaystyle\sum_{n=1}^{+\infty}b_n$发散可推出$\displaystyle\sum_{n=1}^{+\infty}a_n$发散.}
+
+    \textbf{（3）若$0<\lambda<+\infty$，则$\displaystyle\sum_{n=1}^{+\infty}b_n$和$\displaystyle\sum_{n=1}^{+\infty}a_n$有相同敛散性.}
+    
+    \textbf{简要证明：（以（3）为例）  }由极限定义：$\exists N, \: \forall n>N_1, \: \dfrac{l}{2}<\dfrac{a_n}{b_n}<\dfrac{3l}{2}$
+    
+    由Cauchy准则，$\exists N_2$使得$\forall m,n>\max\{N_2,N_1\}, \displaystyle\sum_{k=m}^{n} b_k<\dfrac{2\varepsilon}{3l}$
+    
+    则$\displaystyle\sum_{k=m}^{n} a_k<\dfrac{3l}{2}\displaystyle\sum_{k=m}^{n} b_k<\dfrac{3l}{2}\cdot\dfrac{2l}{3\varepsilon}=\varepsilon$，结合Cauchy准则得证.
+\end{mybox}
+
+\begin{mybox}[blue]{法则3-1: Dirichlet判别法}
+    \textbf{设$a_n$的部分和数列有界，$b_n$单调且趋于0，则$\displaystyle\sum_{n=1}^{+\infty}a_n b_n$收敛.}
+    
+    \textbf{证明思路：}（1）Cauchy准则：从很大的地方开始估计；
+    
+    （2）Abel变换，将数列$\{b_n\}$作差分，数列$\{a_n\}$写成部分和，这样子就能充分运用条件。
+\end{mybox}
+
+\begin{mybox}[blue]{法则3-2: Abel判别法}
+    \textbf{设$\{a_n\}$的部分和收敛，$b_n$单调且有界，则$\displaystyle\sum_{n=1}^{+\infty}a_n b_n$收敛.}
+    
+    \textbf{证明思路：}单调有界必定收敛.设$b_n\to b$，让$b_n=c_n+b$，就化归成了Dirichlet准则.
+\end{mybox}
+
+\textbf{注：} 以上的四条法则，在广义积分、数列级数、函数项级数中，无论是使用条件还是结论，均显得很类似，理应横向加以比较。
+\newline
+
+\textbf{以下是独属于数列级数的其他判别法则：}
+\begin{mybox}[blue]{法则4: Raabe判别法(用于比较正项级数)}
+    \textbf{设$\displaystyle\sum_{n=1}^{+\infty}a_n$为正项级数，且$\displaystyle\lim_{n \to +\infty}n\left(\dfrac{a_n}{a_{n+1}}-1\right)=l$}
+    
+    \textbf{（1）若$l>1$，则$\displaystyle\sum_{n=1}^{+\infty}a_n$收敛.}
+    
+    \textbf{（2）若$l<1$，则$\displaystyle\sum_{n=1}^{+\infty}a_n$发散.}
+
+    
+    \textbf{证明思路：}（1）：证明：$\exists \alpha>1$，使得$\dfrac{a_n}{a_{n+1}}>(1+\dfrac{1}{n})^{\alpha}$，即$(n+1)^{\alpha}a_{n+1}<n^{\alpha}a_n$，$a_n<\dfrac{C}{n^{\alpha}}$
+    
+    （2）：可以取无穷大的$n$，使得$n(\dfrac{a_n}{a_{n+1}}-1)<1$，即$(n+1)a_{n+1}>na_n$，由此得到$a_n>\dfrac{N}{n}$
+
+    两者结合比较判别法得证.
+    \newline
+
+    \textbf{注1：这类判别法叫“比值判别法”，实际上也有其他的比值判别法，这里不一一列出。}\
+
+    \textbf{注2：缺点：极限很可能不存在。}
+
+\end{mybox}
+
+\begin{mybox}[blue]{法则5: Cauchy根判别法（用于比较正项级数）}
+    \textbf{设$\displaystyle\sum_{n=1}^{+\infty}a_n$为正项级数，且$\displaystyle\limsup_{n \to +\infty}\sqrt[n]{|a_n|}=l$}
+    
+    \textbf{（1）若$l<1$，则$\displaystyle\sum_{n=1}^{+\infty}a_n$收敛.}
+    
+    \textbf{（2）若$l>1$，则$\displaystyle\sum_{n=1}^{+\infty}a_n$发散.}
+    
+    \textbf{证明思路：}（1）：证$\exists \alpha<1$，使得$\sqrt[n]{a_n}<\alpha$，即$a_n<\alpha^n$
+    
+    （2）:证$\exists \alpha>1$，使得某个子列$\sqrt[n]{a_{n_k}}>\alpha$，即$a_{n_k}>\alpha^{n_k}$
+    \newline
+
+    \textbf{注1：该法则只要求“上极限”，因此可以有效对付非单调数列。而其他比值判别法在对付非单调数列时候，可能会失效。例如：$a_n=2^{-n+(-1)^n}$}
+
+    \textbf{注2：该法则一定比“达朗贝尔判别法”强。（怎么证明？）}
+\end{mybox}
+
+\begin{mybox}[blue]{方法6：积分判别法}
+    \textbf{若$f(x)$为$[1,+\infty)$上的单调递减函数，$f(+\infty)=0$，则$\displaystyle\sum_{n=1}^{+\infty}f(n)$收敛等价于$\displaystyle\int _1^{+\infty} f(x) \dd x$收敛}
+    
+    \textbf{证明思路：}画图+数形结合
+    
+\end{mybox}
+
+\subsubsection{数列级数的性质}
+
+一般的加法是有限个数相加，服从结合律，交换律，乘法分配律等定律。那么级数作为无穷多个数的和，它是否也具有这种性质呢？
+\begin{mybox}[blue]{性质1: 交换律}
+    \textbf{设$\displaystyle\sum_{n=1}^{+\infty}a_n$收敛，则任意加括号得到的级数$\displaystyle\sum_{n=1}^{+\infty}b_n$也收敛.}
+    
+    \textbf{证明思路：} 将部分和数列视为一个收敛数列，那么它的子列也收敛，这个子列正是$b_n$的部分和数列
+\end{mybox}
+
+\begin{mybox}[blue]{性质2: 结合律}
+    \textbf{设$\displaystyle\sum_{n=1}^{+\infty}a_n$\:\:\textcolor{red}{绝对收敛}，则它的任意一个重排$\displaystyle\sum_{n=1}^{+\infty}a_{f(n)}$也必定收敛.}
+    
+    \textbf{证明思路：} 先证明$\displaystyle\sum_{n=1}^{+\infty}|a_n|=\displaystyle\sum_{n=1}^{\infty}|a_f(n)|$，然后分正负相加即可.
+    
+\end{mybox}
+
+\begin{mybox}[blue]{性质3: 乘法分配律}
+    \textbf{设$\displaystyle\sum_{n=1}^{+\infty}a_n$和$\displaystyle\sum_{n=1}^{+\infty}b_n$都\textcolor{red}{绝对收敛}，则乘积矩阵中的元素的任意排列所得级数也绝对收敛，且收敛于$\displaystyle\sum_{n=1}^{+\infty}a_n \displaystyle\sum_{n=1}^{+\infty}b_n$.}
+    
+    \textbf{证明思路：} 先证明$\displaystyle\sum_{n=1}^{m}|a_{k_n}|\displaystyle\sum_{n=1}^{m}|b_{j_n}|\leq\displaystyle\sum_{n=1}^{+\infty}a_n\displaystyle\sum_{n=1}^{+\infty}b_n$（由此得到绝对收敛）
+
+    再直接计算正方形方法排列所得级数的收敛结果，得到最后的收敛结果
+    
+\end{mybox}
+\subsection{经典例题：}
+
+\begin{mybox}[orange]{例1： Cauchy准则的基本运用}
+    （1）\textbf{若$\displaystyle \sum |a_n|$收敛，则$\displaystyle \sum a_n$也收敛}
+
+    （2）\textbf{若$\forall n\in N^+, 0<a_n<a_{2n}+a_{2n+1}$，证明：级数$\displaystyle\sum_{n=1}^{+\infty} a_n$发散}
+
+    \hspace{-0.6em}\textcolor{red}{（3）\textbf{正项级数$\displaystyle\lim_{n\to +\infty} a_n$收敛，且数列$\{na_n\}$单调，证明：$\displaystyle\lim_{n\to+\infty} na_n\ln n=0$}}
+\end{mybox}
+\begin{mybox}[orange]{例2：比较判别法——【正项级数】先估阶（多用于具体的正项级数）}
+
+    （1）\textbf{判断$\displaystyle\sum_{n=1}^{+\infty} \dfrac{n^{n-1}}{(2n^2+n+1)^{\frac{n-1}{2}}}$的敛散性}
+
+    （2）\textbf{判断$\displaystyle\sum_{n=1}^{+\infty} \dfrac{e^{-(1+\frac{1}{2}+\cdots +\frac{1}{n})}}{n^p}$的敛散性}
+
+    （3）\textbf{判断$\displaystyle\sum_{n=1}^{+\infty} (a^{\frac{1}{n}}-\dfrac{b^{\frac{1}{n}}+c^{\frac{1}{n}}}{2})$的敛散性}
+
+    （4）\textbf{判断$\displaystyle\sum_{n=1}^{+\infty} (1-\dfrac{\ln n}{n})^n$的敛散性}
+
+    （5）\textbf{判断$\displaystyle\sum_{n=1}^{+\infty} n!(\dfrac{x}{n})^n$的敛散性}
+
+    \hspace*{-0.6em}\textcolor{red}{（6）\textbf{设$a_1\in(0,\dfrac{\pi}{2})$, $a_n=\sin a_{n-1}$，讨论$\displaystyle\sum_{n=1}^{+\infty} a_n^p$的敛散性}}
+\end{mybox}
+
+\begin{mybox}[orange]{例3：比较判别法——【正项级数】比大小（多用于抽象的正项级数）}
+    （1）\textbf{若$\displaystyle \sum_{n=1}^{+\infty}a_n^2$收敛，证明：$\displaystyle\sum_{n=1}^{+\infty}\dfrac{a_n}{n}$收敛}
+
+    （2）\textbf{若正项级数$\displaystyle\sum_{n=1}^{+\infty}a_n$发散，判断$\displaystyle\sum_{n=1}^{+\infty}\dfrac{a_n}{1+n^2a_n}$的敛散性}
+
+    （3）\textbf{若正项级数$\displaystyle\sum_{n=1}^{+\infty}a_n$发散，判断$\displaystyle\sum_{n=1}^{+\infty}\dfrac{a_n}{1+na_n}$的敛散性（tips：讨论$na_n$和$1$的大小并分开放缩）}
+
+    （4）\textbf{若正项级数$\displaystyle\sum_{n=1}^{+\infty}a_n$发散，判断$\displaystyle\sum_{n=1}^{+\infty}\dfrac{a_n}{1+a_n^2}$的敛散性}
+\end{mybox}
+
+\begin{mybox}[orange]{例4：Dirichlet判别法——多用于正负不定的情况}
+    （1）\textbf{判断$\displaystyle\sum_{n=1}^{+\infty} \dfrac{(-1)^{n}2^{\frac{1}{n}}}{\sqrt{n}}$的绝对/条件敛散性}
+
+    （2）\textbf{判断$\displaystyle\sum_{n=1}^{+\infty} \dfrac{\sin \frac{n\pi}{12}}{\ln n}$的绝对/条件收敛性}
+
+    （3）\textbf{判断$\displaystyle\sum_{n=1}^{+\infty} \sin(\pi\sqrt{n^2+a^2})$的绝对/条件收敛性}
+
+    （4）\textbf{判断$\displaystyle\sum_{n=1}^{+\infty} (-1)^n\dfrac{\sin n}{n}$的绝对/条件收敛性（tips：不是什么都选取$(-1)^n$作为“$\{a_n\}$”的）}
+
+    （5）\textbf{讨论$\displaystyle\sum_{n=1}^{+\infty} (-1)^{n-1}[\dfrac{(2n-1)!!}{(2n)!!}]^p$的绝对/条件收敛性}
+\end{mybox}
+
+\begin{mybox}[orange]{例5：Dirichlet判别法——若“$\{b_n\}$”的单调性也不好确定怎么办？}
+    （1）\textbf{若$0<p<1$，判断$\displaystyle\sum_{n=1}^{+\infty} \dfrac{(-1)^{n-1}}{(n+1)^p+(-1)^n}$的绝对/条件敛散性}
+    
+    （2）\textbf{讨论$\displaystyle\sum_{n=1}^{+\infty} \dfrac{(-1)^{n-1}}{(n+(-1)^{n-1})^p}$的绝对/条件敛散性}
+
+    （3）\textbf{讨论$\displaystyle\sum_{n=1}^{+\infty} \ln [1+\dfrac{(-1)^{n}}{n^p}]$的绝对/条件敛散性}
+\end{mybox}
+
+\begin{mybox}[orange]{例6：Abel判别法（大多情况下，Abel能证的Dirichlet都能证）}
+    （1）\textbf{若$\displaystyle\sum_{n=1}^{+\infty}a_n$发散，判断$\displaystyle\sum_{n=1}^{+\infty}(1+\dfrac{1}{n})a_n$的敛散性}
+
+    （2）\textbf{若$\displaystyle\sum_{n=1}^{+\infty}\dfrac{a_n}{x_0^n}$收敛，$\forall x>x_0$，证明：$\displaystyle\sum_{n=1}^{+\infty}\dfrac{a_n}{x^n}$收敛}
+
+\end{mybox}
+
+\begin{mybox}[orange]{例7：Raabe判别法——用于比较不好估阶、相邻两项的商较好计算的正项级数}
+    （1）\textbf{判断$\displaystyle\sum_{n=1}^{+\infty} \dfrac{(2n-1)!!}{(2n)!!}$的敛散性}
+    
+    （2）\textbf{讨论$\displaystyle\sum_{n=1}^{+\infty} \binom{\alpha}{n}$的敛散性，其中$\alpha\notin N$}
+
+\end{mybox}
+\begin{mybox}[orange]{例8：积分放缩法}
+    （1）\textbf{讨论$\displaystyle\sum_{n=1}^{+\infty} \dfrac{1}{n^p\ln^q n}$的敛散性}
+
+
+    （2）\textbf{设正项级数$\displaystyle\sum_{n=1}^{+\infty} a_n$收敛，$r_n=\displaystyle\sum_{k=n}^{+\infty}a_k$，证明：$p<1$时，$\displaystyle\sum_{n=1}^{+\infty} \dfrac{a_n}{r_n^p}$收敛}
+
+    （3）\textbf{设$a>0$，$a_n\geq0$，证明：$\displaystyle\sum_{n=1}^{+\infty} \dfrac{a_n}{(a+a_1+a_2+\cdots+a_n)^{\frac{3}{2}}}$收敛，并且不大于$\dfrac{2}{\sqrt{a}}$}
+    
+\end{mybox}
+
+\begin{mybox}[orange]{例0：部分和收敛的一个必要不充分条件——每一项趋于0}
+    \textbf{判断$\displaystyle \sum (-1)^n\cos\dfrac{\pi}{n}$的敛散性（不要条件反射地开始用Dirichlet判别法！）}
+\end{mybox}
+
+\section{函数项级数}
+\subsection{一致敛散性及其判别法}
+\begin{mybox}[green]{定义温习——一致收敛VS点态收敛}
+    \textbf{$f_n(x)\rightarrow f(x)$：$\forall x_0\in D$，$\forall \varepsilon>0$，$\exists N(\varepsilon, x_0)>0$，使得$\forall n>N(\varepsilon, x_0)$，有$|f(x_0)-f_n(x_0)|<\varepsilon$}
+    
+    \textbf{$f_n(x)\rightrightarrows f(x)$：$\forall \varepsilon>0$，$\exists N(\varepsilon)>0$，使得$\forall n>N(\varepsilon)$，$\forall x\in D$，有$|f(x)-f_n(x)|<\varepsilon$}
+    
+    \textbf{而本学期研究的函数项级数的一致敛散性，实质上是部分和函数的一致敛散性：}
+
+    对于函数项级数$\displaystyle\sum_{n=1}^{+\infty}u_n(x)$，我们定义它的部分和函数为$f_n(x)=\displaystyle\sum_{k=1}^{n}u_k(x)$
+    
+    那么该级数的一致收敛，指的就是上面的$f_n(x)\rightrightarrows f(x)$.
+    
+\end{mybox}
+
+\begin{mybox}[blue]{法则1: Cauchy准则}
+    \textbf{函数列版本：$\{f_n(x)\}$一致收敛$\iff$$\forall\varepsilon>0$，$\exists N(\varepsilon)$，$\forall n>m>N(\varepsilon)$，$\forall x\in D$，$|f_n(x)-f_m(x)|<\varepsilon$}
+    
+    \textbf{级数版本：设$f_n(x)=\displaystyle\sum_{k=1}^n u_k(x)$，代入上述定义有：}
+    
+    \textbf{$\displaystyle\sum_{n=1}^{+\infty}u_n(x)$一致收敛$\iff$$\forall \varepsilon>0$，$\exists N(\varepsilon)$，$\forall n>m>N(\varepsilon)$，$\forall x\in D$，有$|\displaystyle\sum_{k=m}^n u_k(x)|<\varepsilon$}    
+\end{mybox}
+
+\begin{mybox}[blue]{法则2：最值判别法（适用于已知极限函数列的情况）}
+
+    \textbf{$f_n(x)\rightrightarrows f(x)$ $\iff$ $\displaystyle\lim_{n\to\infty}\sup_{x\in D}|f_n(x)-f(x)|=0$}
+
+    \textbf{注意$\displaystyle\sup_{x\in D}|f_n(x)-f(x)|$是一个关于$n$的数列，后面这个条件是数列极限为0.}
+\end{mybox}
+
+\begin{mybox}[blue]{法则3：Weierstrass判别法（适用于函数项级数，且和函数不易求出）}
+    
+    \textbf{若函数列$\{u_n(x)\}$与数列$\{a_n\}$满足：$\forall n\in N$，$\forall x\in D$，$|f_n(x)|\leq a_n$，且级数$\displaystyle\sum_{n=1}^{+\infty} a_n$收敛，则函数项级数$\displaystyle\sum _{n=1}^{+\infty}u_n(x)$一致收敛.}
+
+    \textbf{证明思路：套用Cauchy准则即可}
+\end{mybox}
+\begin{mybox}[blue]{法则4：A-D判别法（适用于函数项级数）}
+    \textbf{Dirichlet：对于函数项级数$\displaystyle\sum_{n=1}^{+\infty}u_n(x)v_n(x)$：若（1）$\displaystyle\sum_{n=1}^{+\infty}u_n(x)$一致有界；（2）$v_n(x)$对每个固定的$x$，关于$n$单调递减，且$v_n(x)\rightrightarrows0$，则$\displaystyle\sum_{n=1}^{+\infty}u_n(x)v_n(x)$一致收敛.}
+
+    \textbf{Abel：对于函数项级数$\displaystyle\sum_{n=1}^{+\infty}u_n(x)v_n(x)$：若（1）$\displaystyle\sum_{n=1}^{+\infty}u_n(x)$一致收敛；（2）$v_n(x)$对每个固定的$x$，关于$n$单调递减，且$v_n(x)$一致有界，则$\displaystyle\sum_{n=1}^{+\infty}u_n(x)v_n(x)$一致收敛.}
+
+    \textcolor{red}{\textbf{注意：此处Abel法则的证明不能套用之前数列级数的证明方法，而应把Abel变换的整个过程重新来一遍！}}
+\end{mybox}
+
+
+\subsubsection{经典例题：}
+\begin{mybox}[orange]{例1：从定义出发的证明题}
+    （1）\textbf{函数$f(x)\in C[0,1]$，且$f(1)=0$，证明：$x^nf(x)\rightrightarrows0$}
+
+    （2）\textbf{设连续函数列$\{f_n(x)\}$在$[a,b]$上一致收敛于$f(x)$，又有数列$\{x_n\}$满足$\displaystyle\lim_{x\to x_0}x_n=x_0$，证明：$\displaystyle\lim_{n\to\infty}f_n(x_0)=f(x_0)$，并举例说明：若$f_n(x)$不一致收敛，则该结论可能不成立.}
+    
+    （3）\textbf{设函数列$\{f_n(x)\}$是$[a,b]$上的连续函数列，且在$(a,b)$上一致收敛，证明：$f_n(x)$在$a$和$b$处都收敛，且在$[a,b]$上一致收敛.}
+
+    （4）\textbf{设$f(x)$在$(a,b)$上有连续导数，记$F_n(x)=\dfrac{n}{2}[f(x+\dfrac{1}{n})-f(x-\dfrac{1}{n})]$，$x\in (a,b)$，证明：$F_n(x)$在$(a,b)$上收敛，且内闭一致收敛.}
+   
+    （5）\textbf{证明：$\displaystyle\sum_{n=1}^{+\infty} xe^{-nx}$在$[0,+\infty)$上不一致收敛.}
+\end{mybox}
+
+
+
+\begin{mybox}[orange]{例2：最值判别法（先把$x$当定值（参数），再把$n$当定值（参数））}
+    （1）\textbf{判断一致收敛性：$f_n(x)=\dfrac{x}{1+n^2x^2}$，$x\in R$}
+
+    （2）\textbf{判断一致收敛性：$f_n(x)=n^2(e^{\frac{1}{nx}}-1)\sin\dfrac{1}{nx}$，$x\geq a>0$}
+    
+    （3）\textbf{判断一致收敛性：$f_n(x)=\dfrac{1}{n^2}\sin(nx)$，$x\in R$}
+
+    （4）\textbf{判断一致收敛性：$f_n(x)=n\sin\dfrac{x}{n}$，$x\in R^+$}
+\end{mybox}
+
+\begin{mybox}[orange]{例3：Cauchy准则}
+    （1）\textbf{判断一致收敛性：$\displaystyle\sum_{n=1}^{+\infty} \dfrac{x}{n^2+x^2}$，$x>0$}
+
+    （2）\textbf{判断一致收敛性：$\displaystyle\sum_{n=1}^{+\infty} 2^n\sin\dfrac{1}{3^nx}$，$x>0$}
+    
+    （3）\textbf{判断一致收敛性：$\displaystyle\sum_{n=1}^{+\infty} \: [e^x-(1+\dfrac{x}{n})^n]$，$x\geq0$}
+
+    （4）\textbf{判断一致收敛性、绝对收敛性、绝对一致收敛性：$\displaystyle\sum_{n=1}^{+\infty} (-x)^n(1-x)$，$0\leq x\leq 1$}
+
+    （5）\textbf{判断一致收敛性：$\displaystyle\sum_{n=1}^{+\infty} \int_0^x t^n\sin \pi t\dd t$，$0\leq x\leq 1$}
+\end{mybox}
+
+\begin{mybox}[orange]{例4：Weierstrass判别法}
+    （1）\textbf{判断一致收敛性：$\displaystyle\sum_{n=1}^{+\infty} \int_0^x t^n\sin \pi t\dd t$，$0\leq x\leq 1$}
+
+    （2）\textbf{判断一致收敛性：$\displaystyle\sum_{n=1}^{+\infty} \ln(1+\dfrac{x}{n\ln^2 n})$，$-a<x<a$}
+    
+    （3）\textbf{判断一致收敛性：$\displaystyle\sum_{n=1}^{+\infty} \dfrac{(-1)^n}{n^2+x^2}$，$x\geq0$}
+    
+    （4）\textbf{设$S_1(x)\in R[a,b]$，$S_{n+1}(x)=\displaystyle\int_a^x S_n(t)\dd t$，$n\in N^*$.证明：函数列$\{S_n(x)\}$在$[a,b]$上一致收敛}
+
+\end{mybox}
+
+\begin{mybox}[orange]{例5：A-D判别法}
+    （1）\textbf{若$\displaystyle\sum_{n=1}^{+\infty}\dfrac{a_n}{n}$收敛，证明：$\displaystyle\sum_{n=1}^{+\infty}\dfrac{a_n}{n^x}$对$x\geq 1$一致收敛}
+
+    （2）\textbf{判断一致收敛性：$\displaystyle\sum_{n=1}^{+\infty} \dfrac{\sin x \sin nx}{\sqrt{n+x^2}}$，$x\geq0$}
+    
+    （3）\textbf{判断一致收敛性：$\displaystyle\sum_{n=1}^{+\infty} \dfrac{(-n-x)^n}{n^{n+1}}$，$x\geq0$}
+    
+\end{mybox}
+
+\subsection{和函数和极限函数的性质}
+\textbf{我们知道：对于有限个函数，它们的求极限、求导、积分运算都是可交换的。那么对于由无穷（可数）多个函数的求和，它们能否保持上述的交换性质呢？}
+
+\begin{mybox}[blue]{定理1:极限与无限求和的交换}
+    设函数列$\{f_n(x)\}$在某点$x_0$的邻域上\textbf{\textcolor{red}{一致收敛}}，且$\forall n\in N$，$\displaystyle\lim_{x\to x_0}f_n(x)$存在且有限
+    
+    则有：$\displaystyle\lim_{x\to x_0}\lim_{n\to \infty}f_n(x)$与$\displaystyle\lim_{n\to\infty}\lim_{x\to x_0}f_n(x)$都存在，且二者相等
+
+    \textcolor{red}{\textbf{再将其改为级数版本}}：令$f_n(x)=\displaystyle\sum_{k=1}^n u_k(x)$，左边变为$\displaystyle\lim_{x\to x_0}\displaystyle\sum_{n=1}^{+\infty} u_n(x)$，右边变为$\displaystyle\sum_{n=1}^{\infty}\displaystyle\lim_{x\to x_0} u_n(x)$
+
+    即有：$\displaystyle\lim_{x\to x_0}\displaystyle\sum_{n=1}^{+\infty} u_n(x)=\displaystyle\sum_{n=1}^{\infty}\displaystyle\lim_{x\to x_0} u_n(x)$
+
+    \textbf{注：从形式上看，这就是求极限与无穷求和的直接交换}
+\end{mybox}
+\begin{mybox}[red]{推论：函数项级数的连续性}
+    若函数列$\{u_n(x)\}$均在$D$上连续，（那么部分和序列也连续），且部分和序列$f_n(x)=\displaystyle\sum_{k=1}^{n} u_k(x)$一致收敛于$f(x)$，则$f(x)$也在$D$上连续.
+    
+    \textbf{证明：}由连续性：$\forall x_0\in D$，$\displaystyle\lim_{x\to x_0}u_n(x)=u_n(x_0)$；
+    
+    由一致收敛于$f(x)$：$\displaystyle\sum_{n=1}^{+\infty} u_n(x)=f(x)$，$\displaystyle\sum_{n=1}^{+\infty} u_n(x_0)=f(x_0)$.
+
+    代入$\displaystyle\lim_{x\to x_0}\displaystyle\sum_{n=1}^{+\infty} u_n(x)=\displaystyle\sum_{n=1}^{\infty}\displaystyle\lim_{x\to x_0} u_n(x)$有：
+    $\displaystyle\lim_{x\to x_0} f(x)=\displaystyle\sum_{n=1}^{\infty}\displaystyle u_n(x_0)=f(x_0)$
+
+    结合$x_0\in D$的任意性：$f(x)$在$D$上连续.
+\end{mybox}
+
+\begin{mybox}[blue]{定理2:积分与无限求和的交换}
+设函数列$\{f_n(x)\}$在$[a,b]$上\textcolor{red}{\textbf{一致收敛于}$f(x)$}，且$\forall n\in N$，$f_n(x)\in R[a,b]$
+
+则有：$f(x)$在$[a,b]$上可积，且$\displaystyle\lim_{n\to\infty} \int_a^b f_n(x)\dd x=\displaystyle\int_a^b f(x) \dd x=\displaystyle\int_a^b \lim_{n\to\infty} f_n(x)\dd x$
+
+\textcolor{red}{\textbf{再将其改为级数版本}}：令$f_n(x)=\displaystyle\sum_{k=1}^n u_k(x)$，则级数$\displaystyle\sum_{k=1}^{+\infty} u_k(x)$收敛，且$u_k(x)\in R[a,b]$
+
+左边变为$\displaystyle\sum_{n=1}^{+\infty} \int_a^b u_n(x)\dd x$，右边变为$\displaystyle\int_a^b \sum_{n=1}^{\infty} u_n(x)\dd x$
+
+则有：$\displaystyle\sum_{n=1}^{+\infty} \int_a^b u_n(x)\dd x=\displaystyle\int_a^b \sum_{n=1}^{\infty} u_n(x)\dd x$
+
+    \textbf{注：从形式上看，这就是求积分与无穷求和的直接交换}
+
+\end{mybox}
+
+\begin{mybox}[blue]{命题3:求导与无限求和的交换}
+   设函数列$\{f_n(x)\}$在$[a,b]$上可微，且满足$f'_n(x)\rightrightarrows g(x)$，则有：
+
+   （1）函数列$f_n(x)$一致收敛（设$f_n(x)\rightrightarrows f(x)$）
+
+   （2）$f'(x)=g(x)$（换句话说：$\dfrac{\dd}{\dd x} \displaystyle\lim_{n\to\infty} f_n(x)=\displaystyle\lim_{n\to\infty} \dfrac{\dd}{\dd x} f_n(x)$）
+  
+\textcolor{red}{\textbf{再将其改为级数版本}}：令$f_n(x)=\displaystyle\sum_{k=1}^n u_k(x)$，条件变更为函数列$\{u_n(x)\}$在$[a,b]$上可微
+
+   （1）函数项级数$\displaystyle\sum_{n=1}^{+\infty} u_n(x)$一致收敛（设$\displaystyle\sum_{n=1}^{+\infty} u_n(x)\rightrightarrows f(x)$）
+
+   （2）$\displaystyle\dfrac{\dd}{\dd x}(\sum_{n=1}^{+\infty}u_n(x)) =\displaystyle\sum_{n=1}^{+\infty} \dfrac{\dd}{\dd x} u_n(x)$
+   
+   \textbf{注：从形式上看，这就是求导与无穷求和的直接交换}
+\end{mybox}
+\subsubsection{经典例题}
+\begin{mybox}[orange]{例1:研究和函数定义域/连续性/可微性}
+        （1）\textbf{证明无穷阶可微：$f(x)=\displaystyle\sum_{n=1}^{+\infty} n^{\alpha}e^{-nx}$，$x> 0,\: \alpha\in R$}
+
+        （2）\textbf{证明无穷阶可微：$f(x)=\displaystyle\sum_{n=1}^{+\infty} \sin nx e^{-nx}$，$x> 0$}
+
+        （3）\textbf{确定函数$S(x)=\displaystyle\sum_{n=1}^{+\infty} (x+\dfrac{1}{n})^n$的定义域，并讨论其连续性和可微性}
+
+        （4）\textbf{证明：$\displaystyle\sum_{n=1}^{\infty} \frac{x^n}{n^2(x^n+1)}$的和函数$S(x)$在$(1,+\infty)$上连续可导．}
+\end{mybox}
+
+\begin{mybox}[orange]{例2:求和函数}
+    （1）\textbf{求和函数$\displaystyle\sum_{n=1}^{+\infty} \dfrac{3^n+(-2)^n}{n+1}x^n$，并写出其定义域}
+
+    （2）\textbf{求和函数$\displaystyle\sum_{n=1}^{+\infty} \dfrac{\cos nx}{n}$，并写出其定义域}
+\end{mybox}
+
+\begin{mybox}[orange]{例3：证明题}
+    （1）\textbf{设$f_n(x)$在$[0,1]$上连续且一致收敛于$f(x)$，证明：$\displaystyle\lim_{n\to \infty}\int_{\frac{1}{n}}^1 f(x)\dd x=\int _0^1 f(x)\dd x$}
+
+    （2）\textbf{$f(x)$定义在$(-2,2)$上，且$f^{(n)}(x)$一致收敛于$g(x)$，证明：$g(x)=Ce^x$，其中$C$为实数}
+\end{mybox}
+
+\subsection{幂级数}
+\begin{mybox}[blue]{命题1：收敛半径的求法}
+    \textbf{设幂级数$\displaystyle\sum_{n=0}^{+\infty} a_n x^n$的收敛半径为$R$，则有两种方法求$R$：}
+
+    （1）\textbf{设$\rho=\displaystyle\limsup_{n \to \infty} \sqrt[n]{|a_n|}$}
+
+    （2）\textbf{设$\rho=\displaystyle\lim_{n \to \infty} |\dfrac{a_{n+1}}{a_n}|$}
+
+对两者都有：
+\begin{enumerate}
+    \item \textbf{若$\rho=0$，则$R=+\infty$}
+    \item \textbf{若$\rho=+\infty$，则$R=0$}
+    \item \textbf{若$0<\rho<+\infty$，则$R=\dfrac{1}{\rho}$}
+\end{enumerate}
+
+    \textbf{证明思路：}（1）采用Cauchy根判别法，（2）采用D'Alembert比判别法
+
+    \textbf{注：}理论上，方法1一般比方法2好用，因为只要求上极限，但是也有例外，例如$\displaystyle\binom{\alpha}{n}$
+\end{mybox}
+
+\begin{mybox}[blue]{命题2：Abel第一定理（绝对收敛）}
+    \textbf{设幂级数$\displaystyle\sum_{n=0}^{+\infty} a_n x^n$的收敛半径为$R$，则$\forall x_0\in (-R,R)$，有$\displaystyle\sum_{n=0}^{+\infty} a_n x^n$绝对收敛}
+
+
+    \textbf{证明思路：}只讨论$R>0$：由$\displaystyle\limsup_{n \to \infty} \sqrt[n]{|a_n|}=\dfrac{1}{R}$，可知$\exists N>0$，使得$\forall n>N$，有$\sqrt[n]{|a_n|}<\dfrac{2}{x_0+R}$
+    
+    因此$|a_n x_0^n|<(\dfrac{2x_0}{x_0+R})^n$，从而由比较判别法得证
+\end{mybox}
+
+\begin{mybox}[blue]{命题3：Abel第二定理（内闭一致收敛）}
+    \textbf{设幂级数$\displaystyle\sum_{n=0}^{+\infty} a_n x^n$在\textcolor{red}{收敛域}上内闭一致收敛.（注：这一“收敛域”可能是$(-R,R)$，也可能是$[-R,R]$，还可能是半开半闭的）}
+
+   \textbf{证明思路：}只证明收敛域为$(-R,R]$的情况：$\forall [a,b]\subset (-R,R]$，$\forall x\in [a,b]$：
+
+   若$x\geq0$，则$\displaystyle\sum_{n=0}^{+\infty} a_n x^n=\displaystyle\sum_{n=0}^{+\infty} a_n R^n\:(\dfrac{x}{R})^n$，由Abel判别法得证
+
+   若$x<0$，则$\displaystyle\sum_{n=0}^{+\infty} a_n x^n=\displaystyle\sum_{n=0}^{+\infty} a_n (\dfrac{x-R}{2})^n\: (\dfrac{2x}{x-R})^n$，由Abel判别法得证
+
+   \textbf{注：为什么不能用Weierstrass判别法？}
+
+\end{mybox}
+
+    \begin{mybox}[red]{推论1 逐项极限}
+        \textbf{幂级数$\displaystyle f(x)=\sum_{n=0}^{+\infty} a_n x^n$在收敛域上连续.（若为端点，则为单侧连续）}
+
+        \textbf{证明：} 由Abel第二定理可知，幂级数在收敛域上内闭一致收敛. 记收敛域为$D$.
+        
+        因此$\forall x_0\in D$内部，$\displaystyle\lim_{x\to x_0} \sum_{n=0}^{+\infty} a_n x^n = \sum_{n=0}^{+\infty} \lim_{x\to x_0} a_n x^n=\displaystyle\sum_{n=0}^{+\infty} a_nx_0^n$.（若是端点，则为单侧极限）
+
+        即：$\displaystyle\lim_{x\to x_0} f(x) = f(x_0)$，结合$x_0$的任意性得到$f(x)$在$D$上连续.
+        
+    \end{mybox}
+
+    \begin{mybox}[red]{推论2 逐项积分}
+        \textbf{设幂级数$\displaystyle f(x)=\sum_{n=0}^{+\infty} a_n x^n$收敛域为$D$，则$\forall a,b\in D$，有  
+        $$\displaystyle\int_{a}^b f(x)\dd x = \displaystyle\int_a^b\sum_{n=0}^{+\infty}  a_n x^n \dd x=\displaystyle\sum_{n=0}^{+\infty} \int_a^b a_n x^n \dd x=\displaystyle\sum_{n=0}^{+\infty}\dfrac{a_n(b^{n+1}-a^{n+1})}{n+1}$$}
+
+        \textbf{证明：}由Abel第二定理可知，幂级数在收敛域上内闭一致收敛，且每项可积，则可逐项积分
+
+        \textbf{注：}记$g(x)=\displaystyle\int_0^x f(t) \dd t=\displaystyle\sum_{n=0}^{+\infty} \dfrac{a_n }{n+1}x^{n+1}$，则由于$\displaystyle\lim_{n\to\infty} \sqrt[n]{n+1}=1$，收敛半径不变
+
+        注意到$g(x)=\displaystyle\sum_{n=0}^{+\infty} a_n x^n \dfrac{x}{n+1}$，由Abel判别法可证明：$g(x)$在$D$上收敛
+
+        \textcolor{red}{\textbf{换句话说：积分会使得收敛半径不变，收敛域不减！例如$\displaystyle\sum_{n=0}^{+\infty} x^n$}}
+    \end{mybox}
+
+    \begin{mybox}[red]{推论3 逐项求导}
+        \textbf{设幂级数$\displaystyle f(x)=\sum_{n=0}^{+\infty} a_n x^n$收敛半径为$R$，则$\forall x_0\in (-R,R)$，$f(x)$在$x_0$处无穷阶可微}
+
+        \textbf{证明：} 由于$\displaystyle\limsup_{n\to\infty} \sqrt[n]{|na_n|}=\limsup_{n\to\infty} \sqrt[n]{|a_n|}=\dfrac{1}{R}$，故收敛半径依旧为$R$
+
+        因此，求导不改变收敛半径，则$\forall k\in N$，$f^{(k)}(x)$在$(-R,R)$上存在，且一致收敛
+       
+        \textcolor{red}{\textbf{换句话说：求导会使得收敛半径不变.但是收敛域不增！例如$\displaystyle\sum_{n=0}^{+\infty} \dfrac{x^n}{n}$}}
+        
+    \end{mybox}
+
+    \begin{mybox}[red]{Remark：函数与其幂级数展开式的关系}
+        \textbf{定理：若$f(x)$无穷阶可导，且$f(x)=\displaystyle\sum_{n=0}^{+\infty} a_n x^n$在$(-R,R)$上成立，则有$a_n=\dfrac{f^{(n)}(0)}{n!}$}
+
+        这一定理可由推论3，0处无限阶可导求得.
+        \newline
+
+        \textcolor{red}{\textbf{而反之：若$f(x)$无穷阶可导，且$a_n=\dfrac{f^{(n)}(0)}{n!}$，则$\displaystyle\sum_{n=0}^{+\infty} a_n x^n$不一定等于$f(x)$}}
+
+        例如：$f(x)=\begin{cases}
+        e^{-\frac{1}{x^2}}, & x\neq 0\\
+        0, & x=0
+        \end{cases}$，则$a_n=\dfrac{f^{(n)}(0)}{n!}=0$，因此$\displaystyle\sum_{n=0}^{+\infty} a_n x^n=0\neq f(x)$.
+    \end{mybox}
+\subsubsection{经典例题}
+
+\begin{mybox}[orange]{例1：计算下列函数的麦克劳林级数}
+
+        （1）$f(x)=\dfrac{\ln(1-x)}{1-x}$
+
+        （2）$f(x)=\cos^3 x$
+
+        （3）$f(x)=\ln^2(1-x)$
+
+        （4）$f(x)=\displaystyle\int_0^x \dfrac{\sin t}{t}\dd t$
+\end{mybox}
+\begin{mybox}[orange]{例2：幂级数的应用}
+
+        （1）\textbf{求值$\displaystyle\sum_{n=0}^{+\infty} \dfrac{(n+1)^2}{2^n}$}
+
+
+        （2）\textbf{求值$\displaystyle\sum_{n=0}^{+\infty} \dfrac{1}{n^2}$}
+
+        （3）\textbf{求值$\displaystyle\int_{0}^{1} \dfrac{\ln x}{1-x^2} \dd x$}
+
+        （4）\textbf{求值$\displaystyle\int_{0}^{1} \dfrac{\ln(1-x)}{x}\dd x$}
+
+        （5）\textbf{计算$\displaystyle\int_0^1 \dfrac{(-1)^{n+1}x^n}{1+x} \dd x$，并以此计算$\displaystyle\sum_{n=1}^{+\infty} (1-\dfrac{1}{2}+\cdots+\dfrac{(-1)^{n-1}}{n}-\ln 2)$的值}
+
+\end{mybox}
+
+\begin{mybox}[orange]{例3：证明题}
+    （1）\textbf{设 $\displaystyle\sum_{n=0}^{\infty} a_n$ 收敛于 $A$, $\displaystyle\sum_{n=0}^{\infty} b_n$ 收敛于 $B$，如果它们的柯西乘积 $\displaystyle\sum_{n=0}^{\infty} c_n$ 收敛，则一定收敛于 $AB$}
+
+    （2）\textbf{证明：$f(x) = \displaystyle\sum_{n=0}^{\infty} a_nx^n$的收敛半径为$R$，那么当$\displaystyle\sum_{n=0}^{+\infty}\frac{a_n}{n+1} R^{n+1}$收敛时，有$$\displaystyle\int_{0}^{R}f(x)\dd x=\sum_{n=0}^{+\infty}\frac{a_n}{n+1} R^{n+1}$$}
+
+    （3）\textbf{设数列$\{a_n\}$的极限是$L$，证明：$f(x)=\displaystyle\sum_{n=1}^{\infty} a_nx^n$在$(-1,1)$上有定义，且$\displaystyle\lim_{x\to 1^- }(1-x)f(x)=L$} 
+\end{mybox}
+
+\clearpage
+
+\section{Fourier级数（计算）}
+
+\begin{mybox}[orange]{例1：最常规的周期为$2\pi$的Fourier级数}
+    （1）\textbf{$f(x)=x^2,\: x\in(-\pi,\pi)$}
+
+    （2）\textbf{$f(x)=\cos^4 x,\: x\in(-\pi,\pi)$}
+\end{mybox}
+
+\begin{mybox}[orange]{例2：周期为一般的$2T$的Fourier级数}
+    （1）\textbf{$f(x)=2+|x|,\: x\in(-1,1)$，将其作周期为2的延拓，并求其Fourier级数}
+
+    （2）\textbf{$f(x)=\begin{cases}
+    -\frac{T}{2}-x, & x\in[\frac{T}{2},-\frac{T}{4}]\\
+    x, & x\in[-\frac{T}{4},\frac{T}{4}]\\
+    \frac{T}{2}-x, & x\in(\frac{T}{4},\frac{T}{2}]\\
+    \end{cases}$，将其作周期为$T$的延拓，并求其Fourier级数}
+\end{mybox}
+
+\begin{mybox}[orange]{例3：计算正（余）弦级数}
+    （1）\textbf{$f(x)=x(x-2),\: x\in[0,2]$，延拓该函数为周期为4的函数，并且求其正弦级数。}
+
+    （2）\textbf{$f(x)=\begin{cases}
+    x, & x\in[0,\dfrac{\pi}{2}]\\
+    \dfrac{\pi}{4}, & x=\dfrac{\pi}{2}\\
+    x-\dfrac{\pi}{2}, & x\in(\dfrac{\pi}{2},\pi]\\
+    \end{cases}$，求其余弦级数。}
+\end{mybox}
+
+\begin{mybox}[orange]{例4：Fourier级数的应用}
+    （1）\textbf{在例1-1的基础上，计算$\displaystyle\sum_{n=1}^{+\infty}\dfrac{1}{n^2}$}
+
+    （2）\textbf{在例3-1的基础上，计算$\displaystyle\sum_{n=1}^{+\infty}\dfrac{(-1)^{n-1}}{(2n-1)^3}$}
+   
+    （3）\textbf{在例3-2的基础上，计算$\displaystyle\sum_{n=1}^{+\infty}\dfrac{(-1)^{n-1}}{2n-1}$}
+\end{mybox}
+
+\end{document}
